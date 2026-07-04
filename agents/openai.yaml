@@ -1,4 +1,4 @@
 interface:
   display_name: "Paper Analysis"
-  short_description: "Analyze papers with safe handoffs"
-  default_prompt: "Use $paper-analysis to analyze this paper, state source access, choose the right depth, reconstruct its arguments, assess evidence, screen its bibliography, and propose handoff candidates without updating files unless authorized."
+  short_description: "Analyze arguments and debate framing"
+  default_prompt: "Use $paper-analysis to analyze this source, state source access, choose the right depth, reconstruct its arguments, identify how it frames the debate and rivals, map canonical topic coverage when relevant, assess evidence, screen its bibliography, and propose use candidates without updating files unless authorized."

@@ -1,25 +1,25 @@
 # Paper Analysis Skill
 
-`paper-analysis` is a general Codex skill for reading academic papers as arguments. It helps Codex identify a paper's question, thesis, dialectical target, argument structure, evidence, objections, replies, contribution, and bibliography leads.
+`paper-analysis` is a general Codex skill for analyzing academic sources as arguments, debate-framing moves, and topic maps. It is especially useful for philosophy papers, but it also works for argumentative articles, book chapters, canonical textbooks, introductions, handbooks, and survey chapters.
 
-The repository is intentionally project-neutral. It does not contain private research context, personal file paths, project structure, or project-specific claims.
+The repository is project-neutral. It does not contain private research context, personal file paths, project structure, unpublished arguments, or project-specific claims.
 
 ## What This Skill Is For
 
-Use `paper-analysis` when you want Codex to do one or more of the following:
+Use `paper-analysis` when you want Codex to:
 
-- triage a paper's relevance to a research question;
-- distinguish full-paper analysis from abstract-only or excerpt-only analysis;
+- check source access before analysis;
+- distinguish full-source analysis from abstract-only or excerpt-only analysis;
+- triage a source's relevance to a research question;
 - identify the central question, thesis, and dialectical target;
 - reconstruct arguments in premise-conclusion form when helpful;
-- assess logical, conceptual, and evidential support;
+- assess logical, conceptual, textual, historical, or empirical support;
+- identify how an author frames a debate and rival views;
 - map objections and replies;
-- place a paper in a debate or literature review;
-- screen the bibliography for follow-up reading;
-- explain how a source might support, complicate, or pressure a project;
-- produce a concise triage report, thorough analysis report, or provisional limited-access report.
-
-The skill is especially useful for philosophy papers, but its workflow also applies to other argumentative academic writing.
+- produce a topic map for textbooks, introductions, handbooks, or survey chapters;
+- place a source in a literature review;
+- screen bibliography leads;
+- propose use candidates without editing project files.
 
 ## Companion Skills
 
@@ -46,7 +46,7 @@ cd ~/.codex/skills/paper-analysis
 git pull
 ```
 
-The skill folder should contain:
+The public skill folder contains:
 
 ```text
 paper-analysis/
@@ -75,31 +75,37 @@ Use paper-analysis on this abstract only. Be explicit about what cannot yet be c
 ```
 
 ```text
+Use paper-analysis to map the topics in this handbook chapter before recommending which sections deserve closer reading.
+```
+
+```text
 Use paper-analysis to screen this paper's bibliography and identify the strongest sources to follow up.
 ```
 
 ## Workflow Overview
 
-The skill follows a staged workflow:
-
 ```mermaid
 flowchart TD
-    A["Input<br/>PDF, citation, abstract, excerpt, notes, or text"] --> B["Source access check"]
+    A["Input<br/>PDF, citation, abstract, excerpt, notes, source text"] --> B["Source access check"]
     B --> C["Coarse survey"]
-    C --> D["Relevance rating<br/>0 to 5 when project context exists"]
-    D --> E{"Depth decision"}
-    E -->|"high relevance or user requests full read"| F["Thorough analysis"]
-    E -->|"low relevance or quick triage"| G["Concise triage"]
-    E -->|"limited source access"| H["Provisional analysis"]
-    F --> I["Bibliography screening"]
-    G --> I
-    H --> I
-    I --> J["Project handoff candidates<br/>no file updates unless authorized"]
+    C --> D{"Source type"}
+    D -->|"article or argument chapter"| E["Relevance rating and depth decision"]
+    D -->|"textbook, introduction, handbook, survey"| F["Canonical topic map"]
+    E --> G{"Report type"}
+    G -->|"high relevance or user requests full read"| H["Thorough analysis"]
+    G -->|"low relevance or quick triage"| I["Concise triage"]
+    G -->|"limited access"| J["Provisional analysis"]
+    F --> K["Topic architecture and debate map"]
+    H --> L["Bibliography screening"]
+    I --> L
+    J --> L
+    K --> L
+    L --> M["Use candidates<br/>no file updates unless authorized"]
 ```
 
 ## Step 1: Establish Source Access
 
-Before analyzing, Codex should state what it can actually inspect:
+Before analysis, Codex should state what it can inspect:
 
 - full text available and readable;
 - full text available but extraction unreliable;
@@ -109,38 +115,49 @@ Before analyzing, Codex should state what it can actually inspect:
 - user notes only;
 - unavailable, incomplete, or corrupted source.
 
-This matters because the report should not claim full-paper analysis when only partial material was available. Page-specific claims require verified pagination. Quotations require checking against the source text.
+This matters because the report should not claim full-source analysis when only partial material was available. Page-specific claims require verified pagination. Quotations require checking against the source text.
 
-## Step 2: Identify the Paper
+## Step 2: Identify the Source
 
 When available, the report should record:
 
 - one complete citation in the requested style, or APA 7 by default;
 - version status: published, accepted manuscript, preprint, draft, or unknown;
-- source file or supplied source location;
+- source file, citation, or supplied source location;
 - source access status;
 - selectable-text reliability;
 - pagination reliability;
 - relevant non-body materials, such as notes, tables, figures, appendices, or bibliography;
-- reading status: coarse survey, thorough reading, or limited-access analysis.
+- reading status: coarse survey, thorough reading, topic map, or limited-access analysis.
 
-The analyzed paper's bibliographic record belongs in one `Reference` field under `Metadata`. The report should not repeat the same bibliographic details in several fields or add a duplicate final `References` section.
+The analyzed source's bibliographic record belongs in one `Reference` field under `Metadata`. The report should not repeat the same bibliographic details in several fields or add a duplicate final `References` section.
 
 ## Step 3: Survey Before Rating
 
-The first pass should survey the whole paper:
+The first pass should survey the whole source:
 
 1. read the abstract, introduction, conclusion, headings, and explicit thesis statements;
 2. skim every section;
 3. inspect passages containing principal arguments, objections, evidence, conceptual machinery, and historical framing;
 4. inspect relevant notes, figures, tables, appendices, or formal apparatus;
-5. record the central question, thesis, dialectical target, argument route, and likely project use.
+5. record the central question, thesis, dialectical target, debate framing, argument route, and likely project use.
 
-This prevents Codex from overrating a paper because of keywords in the title or abstract.
+This prevents Codex from overrating a source because of keywords in the title, abstract, or table of contents.
 
-## Step 4: Rate Project Relevance
+## Step 4: Choose the Reading Mode
 
-When the user supplies project context, the skill uses a 0-5 relevance scale:
+| Mode | Use when |
+| --- | --- |
+| `analysis-only` | The user wants a report without project-use suggestions or file updates. |
+| `analysis-plus-use-candidates` | The user may want later project integration, but has not authorized file updates. |
+| `analysis-plus-authorized-updates` | The user explicitly authorizes updates to exact files or file classes. |
+| `canonical-topic-map` | The source is a textbook, introduction, handbook, survey chapter, or broad orientation source. |
+
+Default to `analysis-plus-use-candidates` unless the user says otherwise.
+
+## Step 5: Rate Project Relevance
+
+When the user supplies project context, use this 0-5 relevance scale:
 
 | Score | Meaning |
 | --- | --- |
@@ -152,20 +169,21 @@ When the user supplies project context, the skill uses a 0-5 relevance scale:
 | 4 | Direct and substantial use in a live argument, section, or literature review. |
 | 5 | Central source that materially shapes a thesis, core premise, or major objection and reply. |
 
-The score measures usefulness for the user's project, not the paper's philosophical quality. A rating above 2.5 requires a specific prospective role.
+The score measures usefulness for the user's project, not the source's philosophical quality. A rating above 2.5 requires a specific prospective role.
 
-If no project context exists, Codex should omit numerical relevance scoring unless the user asks for it.
+If no project context exists, omit numerical relevance scoring unless the user asks for it.
 
-## Step 5: Choose the Report Type
-
-The skill normally produces one of three reports.
+## Step 6: Choose the Report Type
 
 ### Thorough analysis
 
-Use this when the full text is available and the paper is substantially relevant or the user requests a full reading.
+Use this when the full text is available and the source is substantially relevant or the user requests a full reading.
 
-It should include:
+Include:
 
+- metadata and source access;
+- relevance rating when project context exists;
+- debate-framing profile;
 - central concepts and distinctions;
 - question, thesis, and dialectical target;
 - argument reconstruction;
@@ -174,17 +192,18 @@ It should include:
 - strongest objection and reply;
 - historical or literature placement;
 - bibliography screening;
-- project handoff candidates.
+- use candidates.
 
 ### Concise triage
 
-Use this when relevance is low, the user asks for quick triage, or the paper does not yet warrant close reading.
+Use this when relevance is low, the user asks for quick triage, or the source does not yet warrant close reading.
 
-It should include:
+Include:
 
-- Metadata;
+- metadata;
 - relevance rating and rationale;
 - central question and thesis;
+- compact debate-framing note;
 - main argumentative route;
 - limited possible relevance;
 - strongest references worth following;
@@ -194,19 +213,36 @@ It should include:
 
 Use this when only an abstract, excerpt, citation, notes, or incomplete text is available.
 
-It should clearly separate:
+Clearly separate:
 
 - what can responsibly be said;
 - what cannot yet be claimed;
 - likely question, thesis, or topic;
-- possible project relevance;
+- possible relevance;
 - verification needed before stronger claims.
 
-## Step 6: Reconstruct Arguments
+### Canonical topic map
+
+Use this for textbooks, introductions, handbooks, survey chapters, or broad orientation sources.
+
+Map:
+
+- table-of-contents structure;
+- chapter or section sequence;
+- recurring distinctions;
+- major topics and subtopics;
+- debates or rival views introduced;
+- examples and cases used to organize the field;
+- sources repeatedly treated as central;
+- topics that are genuinely distinct rather than variant terminology.
+
+Do not treat a textbook's narrative as settled field history unless independently verified.
+
+## Step 7: Reconstruct Arguments
 
 The analysis should distinguish:
 
-- the conclusion;
+- conclusion;
 - explicit premises;
 - suppressed premises;
 - intermediate conclusions;
@@ -215,20 +251,37 @@ The analysis should distinguish:
 - objections and replies;
 - remaining pressure points.
 
-Premise-conclusion reconstruction is useful when it clarifies the argument. It should not be forced onto historical, interpretive, empirical, or methodological papers when another structure better captures the paper.
+Premise-conclusion reconstruction is useful when it clarifies the argument. It should not be forced onto historical, interpretive, empirical, survey, or methodological sources when another structure better captures the source.
 
-## Step 7: Check Concepts and Evidence
+## Step 8: Build a Debate-Framing Profile
 
-For central concepts, Codex should ask:
+A strong report explains how the author makes the debate intelligible.
 
-- What does the term mean in this paper?
+Identify:
+
+- problem setup;
+- live question;
+- rival philosophers, views, or camps;
+- whether each rival is a target, ally, partial ally, foil, precursor, competitor, or source of machinery;
+- standards used to evaluate rivals;
+- claimed gap, neglected distinction, unresolved pressure, or mistaken framing;
+- contribution type: solution, correction, synthesis, reframing, extension, restriction, deflation, methodological shift, or other;
+- which parts are the author's historical narrative rather than independently verified history.
+
+This prevents the report from becoming a neutral author list.
+
+## Step 9: Check Concepts and Evidence
+
+For central concepts, ask:
+
+- What does the term mean in this source?
 - Why does the author introduce it?
-- What argumentative work does it perform?
+- What argumentative or organizing work does it perform?
 - Is it exhaustive, exclusive, stable, or contested?
 - What nearby concept should it not be confused with?
 - Does the author's usage differ from standard or neighboring uses?
 
-For evidence, Codex should separate:
+For evidence, separate:
 
 - logical support;
 - conceptual support;
@@ -238,45 +291,35 @@ For evidence, Codex should separate:
 - unsupported assertion;
 - second-hand report requiring verification.
 
-## Step 8: Place the Paper Relationally
-
-A good report explains the paper's place in a debate. It should identify:
-
-- the problem or earlier position to which the paper responds;
-- allies, targets, and competitors;
-- the paper's intervention;
-- what changes after the intervention;
-- what remains unresolved;
-- which broader literature review or historical narrative it belongs to.
-
-Do not replace this with a neutral author list. If the paper gives a history of a debate, cite it as the paper's own narrative and mark second-hand claims until original sources are checked.
-
-## Step 9: Screen the Bibliography
+## Step 10: Screen the Bibliography
 
 Bibliography screening should prioritize references that:
 
-- defend, attack, or clarify the main thesis;
-- supply recurring distinctions or cases;
-- represent major positions;
-- provide foundational sources;
-- constitute important recent interventions;
-- are repeatedly relied on by the analyzed paper;
-- are likely to affect the user's project.
+- define or clarify a central concept;
+- support or attack a premise;
+- provide an important objection;
+- supply a vivid case;
+- represent a major position;
+- mark a historical turning point;
+- provide recent or foundational intervention;
+- clarify the source's dialectical target or debate-framing profile.
 
 Separate verified sources from follow-up leads. Never use an unread bibliography item as independent support.
 
-## Step 10: Handle Project Handoffs Safely
+## Step 11: Handle Use Candidates Safely
 
-When project context exists, the report may propose handoff candidates:
+Use candidates are proposals, not file updates.
 
-- possible project role;
+When project context exists, the report may propose:
+
+- possible source role;
 - priority;
-- where the paper might be used;
+- where the source might be used;
 - how to use it;
 - how not to use it;
 - verification tasks before citation or file updates.
 
-These are candidates, not completed updates. Codex should not edit argument maps, notes, bibliographies, reading lists, literature review files, or project memory unless the user explicitly authorizes those edits or provides a local workflow that authorizes them.
+Codex should not edit argument maps, notes, bibliographies, reading lists, literature review files, or project memory unless the user explicitly authorizes those edits or provides a local workflow that authorizes them.
 
 ## Report Templates
 
@@ -286,17 +329,31 @@ These are candidates, not completed updates. Codex should not edit argument maps
 # Author (Year): Short Title
 
 ## 1. Metadata
-**Reference:** [Complete citation]
-**Version status:**
-**Source file:**
-**Source access status:**
-**Selectable-text reliability:**
-**Pagination reliability:**
-**Relevant non-body materials:**
-**Reading status:** Thorough reading
+- Reference:
+- Source file or citation:
+- Version status:
+- Source access status:
+- Selectable-text reliability:
+- Pagination reliability:
+- Relevant non-body materials:
+- Reading status:
+- Additional references used:
 
-## 2. Project Relevance Rating
-## 3. Relations to the Project and Previous Literature
+## 2. Relevance Rating
+- Rating:
+- Rationale:
+- Recommended role:
+
+## 3. Debate-Framing Profile
+- Problem setup:
+- Live question:
+- Rival philosophers, views, or camps and their roles:
+- Standards used to evaluate rivals:
+- Claimed gap or unresolved pressure:
+- Contribution type:
+- Author's historical narrative:
+- Independently verified or still-unverified history:
+
 ## 4. Concepts, Question, Thesis, and Dialectical Target
 ## 5. Arguments and Checks
 ## 6. Evidence and Evidence Check
@@ -306,7 +363,7 @@ These are candidates, not completed updates. Codex should not edit argument maps
 ### Verified Sources Worth Using
 ### Follow-Up Leads Requiring Verification
 ## 10. Problems and Open Questions
-## 11. Project Handoff Candidates
+## 11. Use Candidates
 ```
 
 ### Concise triage
@@ -315,20 +372,17 @@ These are candidates, not completed updates. Codex should not edit argument maps
 # Author (Year): Short Title
 
 ## Metadata
-**Reference:** [Complete citation]
-**Version status:**
-**Source file:**
-**Source access status:**
-**Selectable-text reliability:**
-**Pagination reliability:**
-**Reading status:** Coarse survey and relevance triage
+- Reference:
+- Source access status:
+- Reading status:
 
 ## Relevance Rating
 ## Gist
+## Compact Debate-Framing Note
 ## Limited Project Relevance
 ## References Worth Following
 ## Open Questions
-## Project Handoff Candidates
+## Use Candidates
 ```
 
 ### Provisional analysis
@@ -337,35 +391,56 @@ These are candidates, not completed updates. Codex should not edit argument maps
 # Provisional Analysis: Author (Year): Short Title
 
 ## Metadata
-**Reference:** [Complete citation if available]
-**Source access status:** [abstract/excerpt/metadata/notes only]
-**Reading status:** Provisional; limited to supplied material
+- Reference:
+- Available material:
+- Missing material:
+- Source-access limitation:
 
 ## What Can Responsibly Be Said
 ## What Cannot Yet Be Claimed
 ## Likely Question, Thesis, or Topic
-## Possible Project Relevance
+## Possible Relevance
 ## Verification Needed
-## Project Handoff Candidates
+## Use Candidates
+```
+
+### Canonical topic map
+
+```markdown
+# Topic Map: Author (Year): Short Title
+
+## Metadata
+- Reference:
+- Source access status:
+- Reading status:
+
+## Topic Architecture
+## Major Distinctions
+## Rival Views or Debate Camps
+## Topic-by-Topic Notes
+## Bibliography Leads
+## Missing or Follow-Up Topics
+## Use Candidates
 ```
 
 ## Quality Checklist
 
-Before finishing, Codex should verify:
+Before finishing, verify:
 
 - source access status is accurate;
-- reading status is coarse, provisional, or thorough;
+- reading status is coarse, provisional, thorough, or topic-map;
 - relevance rating has a concrete project-based rationale when project context exists;
 - thesis and dialectical target are precise and charitable;
+- debate framing is distinguished from independently verified history;
 - major arguments are reconstructed rather than merely summarized;
 - every major premise is connected to its support;
 - logical, content, and evidence checks remain distinct;
 - page citations and metadata are accurate where available;
 - bibliographic information appears once in the Metadata citation;
-- no separate final `References` section duplicates the analyzed paper's citation;
+- no separate final `References` section duplicates the analyzed source's citation;
 - author's claims, other sources' claims, analyst assessment, and project commitments remain separate;
 - bibliography recommendations are screened and unread leads are labeled;
-- handoff candidates do not pretend to be completed file updates;
+- use candidates do not pretend to be completed file updates;
 - no unauthorized file updates were performed.
 
 ## Building a Private Project Extension
@@ -391,8 +466,9 @@ Use this prompt to create one:
 Build a private project-specific extension for the installed `paper-analysis`
 skill. Do not copy or rewrite the general paper analysis method. The extension
 must use `paper-analysis` for general reading, argument reconstruction,
-evidence checking, relevance triage, and bibliography screening, then add only
-my local project context and workflow rules.
+evidence checking, relevance triage, debate-framing analysis, canonical topic
+mapping, and bibliography screening, then add only my local project context and
+workflow rules.
 
 Create the extension as a separate skill named `[project-name]-paper-analysis`
 in `[private skill directory]`. Keep it outside any public repository.
@@ -410,9 +486,10 @@ Include:
 
 Design requirements:
 
-1. Keep general paper-reading, argument-reconstruction, evidence-checking, and
-   bibliography-screening rules in `paper-analysis`; do not duplicate them.
-2. Make the extension trigger only when a paper is being assessed for this
+1. Keep general paper-reading, argument-reconstruction, evidence-checking,
+   debate-framing, topic-mapping, and bibliography-screening rules in
+   `paper-analysis`; do not duplicate them.
+2. Make the extension trigger only when a source is being assessed for this
    specific project.
 3. Tell the agent to use both skills together: the extension supplies local
    project context, and `paper-analysis` supplies the general method.
