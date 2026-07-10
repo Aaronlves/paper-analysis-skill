@@ -33,6 +33,108 @@ project-paper-analysis/
 
 The extension may set a default report destination or authorize bounded updates. It should not weaken the general skill's source discipline or copy private content back into this public repository.
 
+## Deploying a Personal Project Skill
+
+Use a personal project skill when you want `paper-analysis` to support a specific research project without putting private material in this public repository. The personal skill should act as a thin adapter: it supplies project context, report conventions, and write permissions, while this public skill supplies the general reading method.
+
+Recommended private structure:
+
+```text
+my-project-paper-analysis/
+├── SKILL.md
+├── agents/
+│   └── openai.yaml
+└── references/
+    ├── project-context.md
+    ├── analyze.md
+    ├── classify.md
+    ├── integrate.md
+    ├── report-templates.md
+    ├── write-policy.md
+    └── large-multi-source-passes.md
+```
+
+Deploy it locally:
+
+```bash
+mkdir -p ~/.codex/skills/my-project-paper-analysis/agents
+mkdir -p ~/.codex/skills/my-project-paper-analysis/references
+```
+
+Then create the files above. Keep `SKILL.md` short and make it route by mode:
+
+```markdown
+---
+name: my-project-paper-analysis
+description: "Use only when a source is being analyzed, classified, or integrated for [project name]. Pair with paper-analysis for the general reading method. Do not use for unrelated paper analysis or unauthorized file updates."
+---
+
+# My Project Paper Analysis
+
+Use `paper-analysis` for source access, philosophical reconstruction, debate framing, evidence checks, and bibliography screening. This personal skill supplies only project context, report conventions, and permissions.
+
+Before retrieval, select exactly one mode:
+
+- `analyze`: read `references/analyze.md`, `references/project-context.md`, and `references/write-policy.md`; read `references/report-templates.md` only when creating or updating a durable report.
+- `classify`: read `references/classify.md` when deciding a disputed or high-stakes source role.
+- `integrate`: read `references/integrate.md` and `references/write-policy.md`; use only when the user explicitly authorizes the exact target file or file class.
+
+Record this packet before reading or writing project material:
+
+```text
+Mode:
+Source or report:
+Project context:
+Read set:
+Write set:
+Authorized output:
+File-update permission:
+Stop condition:
+Proposed durable result:
+```
+
+If a task spans modes, run them in order and reset the read set, write set, authorized output, and stop condition before each mode switch.
+```
+
+Create `agents/openai.yaml`:
+
+```yaml
+interface:
+  display_name: "My Project Paper Analysis"
+  short_description: "Analyze and route project sources"
+  default_prompt: "Use $my-project-paper-analysis with $paper-analysis to select analyze, classify, or integrate mode under the current permissions."
+```
+
+To check deployment, start a new Codex session or reload skills if your environment requires it, then run a small test prompt:
+
+```text
+Use $my-project-paper-analysis with $paper-analysis to analyze this abstract only. Do not update files. State the selected mode, read set, write set, and stop condition first.
+```
+
+Use the reference files this way:
+
+| File | Purpose |
+| --- | --- |
+| `project-context.md` | Stable project question, core terms, accepted commitments, tentative hypotheses, and open questions. |
+| `analyze.md` | How to apply project relevance criteria after the source has been reconstructed. |
+| `classify.md` | How to decide whether a source is a target, ally, objection, background source, method source, or follow-up lead. |
+| `integrate.md` | How authorized source material may enter project notes, reports, outlines, or drafts. |
+| `report-templates.md` | Private report format, metadata fields, and naming conventions. |
+| `write-policy.md` | What may be read, created, updated, or left as a proposal only. |
+| `large-multi-source-passes.md` | Optional rules for edited volumes, source clusters, reading lists, or many-source reviews. |
+
+Before using or sharing the personal skill:
+
+1. Verify that the description triggers only for this specific project.
+2. Check that general paper-reading rules are not duplicated from `paper-analysis`.
+3. Confirm that every long project detail lives in `references/`, not in `SKILL.md`.
+4. Confirm that notes, reports, and project claims are context, not independent scholarly evidence.
+5. Require verification before promoting claims from unread or second-hand sources.
+6. Test with one ordinary source, one disputed source-role case, and one unauthorized update request.
+7. Scan the entire folder for personal names, absolute paths, unpublished claims, draft prose, and institution-specific details before publishing anything.
+
+Keep the personal skill private by default. If you later publish a template, replace project facts with placeholders and remove all local paths, identifiers, and private claims.
+
 ## Installation
 
 Clone the repository into the Codex skills folder:
