@@ -1,319 +1,116 @@
 ---
 name: paper-analysis
-description: Analyze academic papers, PDFs, citations, abstracts, excerpts, notes, canonical textbooks, introductions, handbooks, or survey chapters as arguments, debate-framing moves, and topic maps. Use for source-access checks, relevance triage, thesis and argument reconstruction, debate placement, rival-view mapping, evidence assessment, bibliography screening, provisional analysis, or project-use candidates. Do not update project files unless explicitly authorized.
+description: "Analyze philosophical sources and philosophically relevant interdisciplinary sources as arguments, conceptual interventions, interpretations, dialectical moves, cases, or topic maps. Use for philosophy papers, primary texts, monographs, chapters, commentaries, handbooks, and formal or empirical sources when their philosophical role matters; reconstruct concepts, distinctions, arguments, objections and replies, interpretive claims, normative reasoning, and support. Do not use for generic scientific-paper appraisal, systematic-review synthesis, prose drafting, citation-only checks, publication-readiness review, or project-file updates without explicit authorization."
 ---
 
 # Paper Analysis
 
-Analyze academic sources as argumentative contributions, not as neutral summaries.
+Analyze a source according to its genre, method, and argumentative function. Do not reduce every philosophical source to neutral summary or force every source into premise-conclusion form.
 
-Preserve these distinctions:
+## Philosophy-First Boundary
 
-- what the author argues;
-- how the author frames the debate and rival views;
-- what the author assumes;
-- what the evidence supports;
-- what other sources report;
-- what the analyst assesses;
-- what a user or project may responsibly use the source for.
+Treat concepts, distinctions, arguments, interpretations, objections and replies, cases and thought experiments, phenomenological descriptions, formal results, normative claims, and dialectical positions as the primary research objects. Philosophical rigor concerns textual fidelity, conceptual precision, inferential or interpretive support, scope and force, objection handling, and responsible placement in a debate.
 
-This skill analyzes the source itself. It may propose downstream project uses, but it must not silently perform project-file updates.
+Do not default to scientific-paper conventions such as hypothesis testing, methods/results appraisal, statistical significance, replicability, data extraction, meta-analysis, or systematic-review synthesis. When empirical or scientific material bears on a philosophical question, identify the result and its warranted scope, then assess the bridge to the philosophical premise or conclusion. Do not let an empirical result by itself settle a conceptual, normative, metaphysical, or interpretive claim; request domain-specific scientific checking when the philosophical assessment depends on technical validity.
 
-## Related Skills
+## Evidential Layers
 
-Use related skills when available:
+Keep these layers explicit:
 
-- use `pdf` for PDF extraction, OCR, page rendering, pagination checks, figures, tables, appendices, and visual checks;
-- use `zotero` for citation records, library metadata, bibliography export, and library lookup;
-- use `philosophy-writing` when analysis turns into drafting, revising, or evaluating philosophical prose.
+- the author's explicit claims and stated arguments;
+- the author's reports or interpretations of other sources;
+- a source-supported reconstruction of what follows from the text;
+- an analyst-supplied charitable repair, inference, objection, or evaluation, labeled as such;
+- the user's or project's possible use of the source.
 
-Do not assume that any private project extension exists. If the user supplies local project instructions, follow them without copying private project content into this general skill.
+Never turn a charitable reconstruction into an attribution. Mark uncertainty as access-limited, textually underdetermined, interpretively disputed, or evaluative rather than hiding it behind a confidence score.
 
-## Core Commitments
+## Routing
 
-- Survey the whole source before rating or reporting on it. Do not infer the argument from the title, abstract, or introduction alone.
-- Read closely before giving a full analysis when the full text is available.
-- Distinguish author claims, author assumptions, other sources' claims, analyst assessment, and project use.
-- Reconstruct the strongest plausible version of an argument before criticizing it.
-- Tie major premises to the evidence or argument offered for them.
-- Support paper-specific and contested claims with page citations whenever pagination is available.
-- Never invent quotations, page numbers, citations, bibliography entries, DOI values, evidence, argumentative steps, or source positions.
-- You are allowed to say "I don't know" or "I am not sure" if uncertain.
-- Use the user's requested citation style. If none is specified, use APA 7.
-- Do not treat project notes, memory, or workflow files as independent scholarly evidence.
-- Do not treat unread bibliography items as independent support.
+- For PDFs, use `pdf` first for access, pagination, extraction, and visual verification.
+- For Zotero library lookup, citation records, and bibliography export, use `zotero`.
+- For prose drafting from an already analyzed source, use `philosophy-writing`.
+- For project-specific use, pair this with a private project extension.
+- For project-file updates, stop at use candidates unless the user explicitly authorizes exact targets.
 
-## Source Access Status
+## Task Triage and Modes
 
-Before analysis, classify access as one of:
+Before reading, identify the source object, the user's question, requested depth, source function or genre, available material, project context, citation style, and file-update permission.
 
-- full text available and readable;
-- full text available but extraction unreliable;
-- full text available but pagination unreliable;
-- abstract/excerpt only;
-- citation/metadata only;
-- notes supplied by user only;
-- unavailable or corrupted source.
+Use the narrowest mode that fits:
 
-Match analysis depth to source access.
+- `analysis-only`: analyze without project-use proposals or file updates;
+- `analysis-plus-handoff-candidates`: analyze and propose later uses without updating project files;
+- `analysis-plus-authorized-updates`: update only the exact files or file classes authorized for the current task;
+- `topic-map`: map a genuine overview, introduction, textbook, or survey source;
+- `hybrid`: map an overview function and closely reconstruct an authored argument in the same source.
 
-Do not claim full-source analysis unless the full text has actually been inspected. Do not claim page-specific support unless pagination has been verified. Do not quote unless the quotation has been checked against the source text.
+If no project context exists, default to `analysis-only`. If project context is supplied, default to `analysis-plus-handoff-candidates` unless the user explicitly authorizes another mode.
 
-If the user provides only an abstract, citation, note, or excerpt, state that the analysis is provisional and limited to the supplied material. Do not apply a full-text reading claim.
+## Workflow
 
-If source corruption, missing pages, or ambiguity prevents responsible triage, resolve or report that problem before rating.
+1. Identify the source: author, title, year, venue, version, DOI or stable identifier when available, and source path or supplied material.
+2. Establish access status: full text, partial text, abstract or excerpt, user notes only, scan/OCR, missing pages, corrupted source, or unreliable extraction.
+3. Survey the whole available source before giving a full-source analysis. Do not infer the argument from the title, abstract, introduction, or conclusion alone.
+4. Verify printed and PDF pagination before page-specific claims, and inspect notes, figures, tables, appendices, or formal apparatus when they bear on the analysis.
+5. Identify the source's question or purpose, thesis or governing claim, dialectical target, structure, method, and debate framing.
+6. Choose reading depth from the user's request, source access, source complexity, risk of misinterpretation, and intended use. Do not let a project-relevance score override a requested thorough analysis.
+7. Reconstruct central arguments or interpretive moves. Record provenance, conclusion or claim, grounds, inferential or interpretive link, scope and force, hidden assumptions, objections, replies, and unresolved alternatives.
+8. Assess separately the inferential link, the conceptual or textual support for each premise or interpretation, the warrant appropriate to each support type, and external criticism.
+9. Reconstruct the author's debate-framing profile without converting the author's self-positioning into independently verified field history.
+10. Screen the bibliography for verified useful sources and clearly labeled follow-up leads. Never use an unread lead as evidence.
+11. Report downstream uses only at the level authorized by the selected mode.
 
-## Reading Modes
+## Genre and Method
 
-Before acting, choose the narrowest mode that fits the request:
+Route by function, not publication container:
 
-- `analysis-only`: analyze and report without file updates.
-- `analysis-plus-use-candidates`: analyze and propose later project uses; do not update files.
-- `analysis-plus-authorized-updates`: update only the exact files or file classes explicitly authorized by the user.
-- `canonical-topic-map`: for textbooks, introductions, handbooks, or survey chapters, identify major topics, distinctions, debate map, and possible note or reading uses.
+- argument-driven work: reconstruct claims, grounds, inferences, objections, and replies;
+- historical, exegetical, or intellectual-historical work: distinguish primary-text claims, textual evidence, historical-context claims, reception or transmission claims, rival readings, and present philosophical evaluation; record interpretive method, edition or translation issues, conceptual change, and risks of anachronism;
+- phenomenological or descriptive work: identify the phenomenon, standpoint, descriptive procedure, and relevant experiential structures; distinguish phenomenological description from introspective report, case narrative, conceptual analysis, causal explanation, and any normative or metaphysical inference; state the claimed scope or generality;
+- formal work: state the target informal claim, syntax and semantics, definitions, axioms or assumptions, derivation or proof, model or countermodel, and scope; assess validity, consistency, formalization adequacy, and whether the philosophical interpretation exceeds the formal result;
+- normative work: identify the normative question, target, and claim type; reconstruct the reasons, values, principles, duties, permissions, or virtues offered; make bridge principles explicit; distinguish grounding, justifying, weighing, enabling, and defeating roles when relevant; test scope, priority, feasibility, counterexamples, conflicts, and the move from descriptive or conceptual premises to normative conclusions;
+- case- or thought-experiment-driven work: record stipulations, imported background assumptions, the target concept or principle, the intended verdict, modal status, and inferential role; test variants, robustness, representativeness, confounds, and whether the case supports the claimed conclusion;
+- philosophically relevant empirical work: identify the empirical claim, design, result, and warranted scope only to the depth needed; state the exact philosophical premise, concept, case, objection, or conclusion it bears on; assess the bridge and do not infer normative or metaphysical conclusions from data alone;
+- overview, textbook, introduction, or survey work: map topic architecture, distinctions, rival positions, omissions, and the source's organizing narrative.
 
-If the user does not specify a mode, use `analysis-plus-use-candidates`.
+An authored handbook chapter may be an original argument. Use normal or hybrid analysis unless the chapter actually functions as an overview.
 
-## Default Workflow
+## Optional Project-Relevance Scale
 
-1. Identify the source: title, author, year, venue, DOI if available, version, source path, citation, or supplied material.
-2. Establish access status: full text, partial text, scan/OCR, corrupted source, missing pages, or extraction unreliable.
-3. Check pagination before page-specific claims. Distinguish PDF page numbers from printed page numbers.
-4. Do a coarse first pass: question, thesis, dialectical target, debate framing, structure, and relevance rating from 0 to 5 when project context exists.
-5. If relevance is above 2.5, do a thorough second pass. If relevance is 2.5 or below, produce a concise report.
-6. If the source is a canonical textbook, introduction, handbook, or survey chapter, map its topic architecture before narrowing to thesis reconstruction.
-7. Reconstruct arguments by conclusion, premises, inferential link, objections, replies, and evidence for each major premise.
-8. For thorough reports, include a debate-framing profile: problem setup, live question, rival philosophers or views and their roles, evaluative standards used against rivals, claimed gap, contribution type, and the boundary between the author's own narrative and independently verified history.
-9. Screen the bibliography for sources worth following, but do not promote leads into project state by default.
-10. Report use candidates only as candidates unless the user authorizes updates.
+Use this only when the user supplies a project or research question. The score measures prospective use, not philosophical quality or reading depth.
 
-## Relevance Scale
-
-When the user has a research project, rate prospective project relevance from 0 to 5 and explain the rating:
-
+- `5`: central source that materially shapes a thesis, premise, or major objection and reply;
+- `4`: direct and substantial use in a live argument, section, or literature review;
+- `3`: clear use for a concept, premise, objection, case, or debate narrative;
+- `2.5`: borderline; no clear argumentative role yet;
+- `2`: limited background or bibliographic use;
+- `1`: remote topical overlap;
 - `0`: no identifiable use.
-- `1`: remote topical overlap.
-- `2`: limited background or bibliographic use.
-- `2.5`: borderline; no clear argumentative role yet.
-- `3`: clear use for a concept, premise, objection, case, or debate narrative.
-- `4`: direct and substantial use in a live argument, section, or literature review.
-- `5`: central source that materially shapes a thesis, core premise, or major objection and reply.
 
-The score measures project usefulness, not philosophical quality. Do not inflate the score because a source shares keywords with the project. A rating above 2.5 requires a specific prospective role.
+Require a concrete prospective role for any score above `2.5`. Omit the score when no project context exists unless the user requests it.
 
-If no project context exists, omit numerical relevance scoring unless the user requests it.
+## Source Discipline
 
-## Canonical Topic-Map Mode
+- Never invent citations, quotations, page numbers, DOI values, evidence, argumentative steps, or source positions.
+- Do not claim full-source analysis unless the full available text was inspected.
+- Use page or stable locators for source-specific analytical claims when reliable locators exist.
+- Treat OCR and extracted text as provisional for names, symbols, punctuation, footnotes, and quotations until visually checked.
+- State what material is missing and what cannot responsibly be claimed from partial access.
+- Preserve the source's terminology before introducing an analyst's or project's vocabulary.
+- Distinguish internal or immanent criticism from external assessment.
+- Use the user's citation style; if none is specified and a formatted reference is needed, default to APA 7.
 
-For textbooks, introductions, handbooks, surveys, and other broad orientation sources, first map the source's topic coverage:
+## References
 
-- table-of-contents structure;
-- chapter or section sequence;
-- recurring distinctions;
-- major topics and subtopics;
-- debates or rival views introduced;
-- examples and cases used to organize the field;
-- sources repeatedly treated as central;
-- topics that are genuinely distinct rather than variant terminology.
+Read only what the task needs:
 
-Use this mode when the source is being used to orient a field, build a reading plan, compare conceptual taxonomies, or identify candidate notes. Do not treat a textbook's narrative as settled field history unless independently verified.
+- `references/analysis-checks.md`: detailed genre, attribution, concept, argument, interpretation, evidence, and literature-placement checks;
+- `references/report-templates.md`: thorough, concise, provisional, and adaptable report structures;
+- `references/bibliography-and-handoff.md`: bibliography screening and use-candidate formats.
 
-## Analyze Concepts and Arguments
+## Output
 
-For each central concept or distinction, explain:
+For chat-only answers, lead with source access, reading depth, source function, core thesis or purpose, main argumentative or interpretive contribution, strongest unresolved problem, and next step. Include project relevance only when project context exists.
 
-- what it means in the source;
-- why the author introduces it;
-- what argumentative or organizing work it performs;
-- whether it is exhaustive, exclusive, stable, or contested;
-- what nearby concept it should not be confused with;
-- whether the author's use differs from standard or neighboring uses.
-
-For each major argument, distinguish:
-
-- **Reconstruction:** State the premises and conclusion charitably.
-- **Premise support:** Identify what supports each premise.
-- **Logical check:** Assess validity, inferential gaps, equivocation, suppressed premises, and scope shifts.
-- **Content check:** Assess the clarity, plausibility, and independent support of the premises.
-- **Evidence check:** Assess whether the evidence supports the premise and whether checked empirical, textual, historical, or argumentative counterevidence exists.
-- **Project pressure:** If project context exists, state whether this argument supports, pressures, complicates, or merely contextualizes the project.
-
-Identify the kinds of support used: thought experiments, cases, conceptual distinctions, textual interpretation, formal models, empirical data, intuitions, linguistic evidence, explanatory virtues, theoretical costs, historical narrative, or burden-shifting.
-
-## Figures, Tables, Notes, and Appendices
-
-If the source's argument depends on a table, figure, diagram, appendix, footnote, endnote, formal notation, textual apparatus, or non-body material, inspect that material directly.
-
-Do not rely only on extracted body text when the relevant support is visual, tabular, formal, mathematical, or note-based.
-
-If relevant non-body material cannot be inspected, mark the analysis as incomplete and identify what remains unchecked.
-
-## Debate-Framing Profile
-
-For thorough reports, identify how the author makes the debate intelligible:
-
-- problem setup;
-- live question;
-- rival philosophers, views, or camps;
-- whether each rival is a target, ally, partial ally, foil, precursor, competitor, or source of machinery;
-- standards used to evaluate rivals;
-- claimed gap, neglected distinction, unresolved pressure, or mistaken framing;
-- contribution type: solution, correction, synthesis, reframing, extension, restriction, deflation, methodological shift, or other;
-- what belongs to the author's own historical narrative rather than independently verified history.
-
-Do not replace relational placement with an author list. Do not convert the author's framing into settled field history unless independently checked.
-
-## Screen the Bibliography
-
-Prioritize references that:
-
-- define or clarify a central concept;
-- support or attack a premise;
-- provide an important objection;
-- supply a vivid case;
-- represent a major position;
-- mark a historical turning point;
-- provide recent or foundational intervention;
-- clarify the source's dialectical target or debate-framing profile.
-
-Separate verified sources from follow-up leads. Never use an unread bibliography item as independent support.
-
-## Write the Report
-
-Use this full structure for a thorough analysis unless the user supplies a more specific template:
-
-```markdown
-# Author (Year): Short Title
-
-## 1. Metadata
-- Reference:
-- Source file or citation:
-- Version status:
-- Source access status:
-- Selectable-text reliability:
-- Pagination reliability:
-- Relevant non-body materials:
-- Reading status:
-- Additional references used:
-
-## 2. Relevance Rating
-- Rating:
-- Rationale:
-- Recommended role:
-
-## 3. Debate-Framing Profile
-- Problem setup:
-- Live question:
-- Rival philosophers, views, or camps and their roles:
-- Standards used to evaluate rivals:
-- Claimed gap or unresolved pressure:
-- Contribution type:
-- Author's historical narrative:
-- Independently verified or still-unverified history:
-
-## 4. Concepts, Question, Thesis, and Dialectical Target
-## 5. Arguments and Checks
-## 6. Evidence and Evidence Check
-## 7. Strongest Objection and Reply
-## 8. Contribution and Historical Placement
-## 9. Bibliography Screening
-### Verified Sources Worth Using
-### Follow-Up Leads Requiring Verification
-## 10. Problems and Open Questions
-## 11. Use Candidates
-```
-
-Use this structure for a concise triage report:
-
-```markdown
-# Author (Year): Short Title
-
-## Metadata
-- Reference:
-- Source access status:
-- Reading status:
-
-## Relevance Rating
-## Gist
-## Compact Debate-Framing Note
-## Limited Project Relevance
-## References Worth Following
-## Open Questions
-## Use Candidates
-```
-
-Use this structure for provisional abstract/excerpt/metadata-only analysis:
-
-```markdown
-# Provisional Analysis: Author (Year): Short Title
-
-## Metadata
-- Reference:
-- Available material:
-- Missing material:
-- Source-access limitation:
-
-## What Can Responsibly Be Said
-## What Cannot Yet Be Claimed
-## Likely Question, Thesis, or Topic
-## Possible Relevance
-## Verification Needed
-## Use Candidates
-```
-
-Use this structure for canonical topic maps:
-
-```markdown
-# Topic Map: Author (Year): Short Title
-
-## Metadata
-- Reference:
-- Source access status:
-- Reading status:
-
-## Topic Architecture
-## Major Distinctions
-## Rival Views or Debate Camps
-## Topic-by-Topic Notes
-## Bibliography Leads
-## Missing or Follow-Up Topics
-## Use Candidates
-```
-
-Put the analyzed source's bibliographic record in one `Reference` field under Metadata. Put any additional works actually cited in the report under `Additional references used`. Do not add a separate final References section that duplicates the analyzed source's citation.
-
-## Use Candidates and File Updates
-
-Use candidates are proposals, not file updates. When relevant, include:
-
-- proposed source role;
-- reason;
-- confidence;
-- needed citation or quotation checks;
-- candidate concept, premise, objection, or section;
-- how to use the source;
-- how not to use the source.
-
-Default behavior is read-only analysis plus use candidates.
-
-Update argument maps, literature review files, bibliographies, reading lists, historical lineages, notes, or project memory only when the user requests it or supplies a project workflow that authorizes it.
-
-## Quality Check
-
-Before finishing, verify that:
-
-- source access status is accurate;
-- reading status is coarse, provisional, thorough, or topic-map;
-- relevance rating has a concrete project-based rationale when project context exists;
-- thesis and dialectical target are precise and charitable;
-- debate framing is distinguished from independently verified history;
-- major arguments are reconstructed rather than merely summarized;
-- every major premise is connected to its support;
-- logical, content, and evidence checks remain distinct;
-- page citations and metadata are accurate where available;
-- bibliographic information appears once in the Metadata citation;
-- no separate final References section duplicates the analyzed source's citation;
-- author's claims, other sources' claims, analyst assessment, and project commitments remain separate;
-- bibliography recommendations are screened and unread leads are labeled;
-- use candidates do not pretend to be completed file updates;
-- no unauthorized file updates were performed.
+For saved reports, include enough provenance, locators, and layer labels for later verification. State whether objections and repairs are author-raised, source-supported reconstructions, or analyst-generated.
